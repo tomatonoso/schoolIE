@@ -43,11 +43,14 @@
     .period-row-divider td {
       border-bottom: 2.5px solid #000000 !important;
     }
+   /* ブース内の生徒1人目と2人目の間の横線を消す（氏名・学年・教科セルのみ） */
+    .student-pair-inner-top {
+      border-bottom: none !important;
+    }
     /* ブース間の区切り（2行ごと） */
     .booth-bottom-divider td:not([rowspan]) {
       border-bottom: 1.5px solid #334155 !important;
     }
-
     /* カスタムスクロールバー */
     ::-webkit-scrollbar {
       width: 7px;
@@ -3027,23 +3030,24 @@
         prefixBadge = '<span class="text-[8px] text-cyan-700 font-extrabold mr-0.5">[振]</span>';
       }
 
+      const innerPairBorderClass = (slotIdx === 0) ? 'student-pair-inner-top' : '';
+
       let cellHtml = `
         <td onclick="openSlotModal('${wd.key}', ${p.id}, ${realBoothIdx}, ${slotIdx})"
             title="${escapeHtml(sName)}"
-            class="day-col-start ${isSeasonWide ? 'h-[18px] px-1.5 text-xs' : 'h-[14px] px-0.5 text-[9px]'} text-left leading-none cursor-pointer hover:bg-blue-50 whitespace-nowrap overflow-hidden ${cellBgClass} ${nameColorClass}">
+            class="day-col-start ${innerPairBorderClass} ${isSeasonWide ? 'h-[18px] px-1.5 text-xs' : 'h-[14px] px-0.5 text-[9px]'} text-left leading-none cursor-pointer hover:bg-blue-50 whitespace-nowrap overflow-hidden ${cellBgClass} ${nameColorClass}">
           ${prefixBadge}${escapeHtml(sName)}
         </td>
         <td onclick="openSlotModal('${wd.key}', ${p.id}, ${realBoothIdx}, ${slotIdx})"
-            class="${isSeasonWide ? 'h-[18px] px-1 text-[11px]' : 'h-[14px] px-0.5 text-[8.5px]'} text-center leading-none text-slate-900 cursor-pointer hover:bg-blue-50 whitespace-nowrap ${cellBgClass}">
+            class="${innerPairBorderClass} ${isSeasonWide ? 'h-[18px] px-1 text-[11px]' : 'h-[14px] px-0.5 text-[8.5px]'} text-center leading-none text-slate-900 cursor-pointer hover:bg-blue-50 whitespace-nowrap ${cellBgClass}">
           ${escapeHtml(sGrade)}
         </td>
         <td onclick="openSlotModal('${wd.key}', ${p.id}, ${realBoothIdx}, ${slotIdx})"
             title="${escapeHtml(sSub)}"
-            class="${isSeasonWide ? 'h-[18px] px-1 text-[11px]' : 'h-[14px] px-0.5 text-[8.5px]'} text-center leading-none font-semibold text-slate-900 cursor-pointer hover:bg-blue-50 whitespace-nowrap overflow-hidden ${cellBgClass}">
+            class="${innerPairBorderClass} ${isSeasonWide ? 'h-[18px] px-1 text-[11px]' : 'h-[14px] px-0.5 text-[8.5px]'} text-center leading-none font-semibold text-slate-900 cursor-pointer hover:bg-blue-50 whitespace-nowrap overflow-hidden ${cellBgClass}">
           ${escapeHtml(sSub)}
         </td>
       `;
-
       if (slotIdx === 0) {
         const tName = booth ? booth.teacherName : '';
         const seatNo = booth && booth.seatNumber ? booth.seatNumber : '';
